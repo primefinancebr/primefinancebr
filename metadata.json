@@ -1,0 +1,6 @@
+{
+  "name": "ConversaChat",
+  "description": "Funil de pré-qualificação em estilo chat com encaminhamento automático para o WhatsApp e editor de perguntas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

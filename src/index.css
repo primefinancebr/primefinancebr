@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-canvas: oklch(93.8% 0.011 255.5);
+  --color-ink: oklch(20.8% 0.036 264.7);
+  --color-ink-muted: oklch(45% 0.034 257.3);
+  --color-surface: oklch(100% 0 0);
+  --color-surface-subtle: oklch(96.8% 0.006 247.9);
+  --color-line: oklch(88% 0.018 252.9);
+  --color-emerald-brand: oklch(50.8% 0.118 165.6);
+  --color-emerald-brand-hover: oklch(45% 0.112 165.6);
+  --color-emerald-soft: oklch(95% 0.042 165);
+  --color-chat-bg: oklch(95.2% 0.008 160);
+  --color-chat-reply: oklch(92.4% 0.056 154);
+  --color-danger: oklch(56% 0.205 27.3);
+  --color-danger-soft: oklch(95.5% 0.025 22);
+  --color-amber-text: oklch(48% 0.13 55);
+  --color-amber-soft: oklch(96% 0.05 90);
+}
+
+:root {
+  --shadow-bubble: 0 1px 2px oklch(21% 0.032 264.7 / 0.06), 0 2px 8px oklch(21% 0.032 264.7 / 0.05);
+  --shadow-sheet: 0 18px 48px oklch(21% 0.03 255 / 0.14);
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-emerald-brand);
+  outline-offset: 2px;
+}
+
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.typing-dot {
+  animation: typing-bounce 1.05s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes bubble-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bubble-enter {
+  animation: bubble-enter 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot,
+  .bubble-enter {
+    animation: none;
+  }
+}
